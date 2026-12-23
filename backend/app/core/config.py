@@ -12,7 +12,7 @@ class Settings(BaseSettings):
         case_sensitive=False,
     )
 
-    app_name: str = "AI Code Reviewer"
+    app_name: str = "DevReview-AI"
     app_environment: str = "development"
     api_prefix: str = "/api"
     database_url: str = (

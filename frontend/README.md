@@ -1,6 +1,6 @@
-# ReviewAI Frontend
+# DevReview-AI Frontend
 
-Responsive React dashboard for the AI Code Reviewer project, built with Vite.
+Responsive React dashboard for the DevReview-AI project, built with Vite.
 
 ## Run locally
 

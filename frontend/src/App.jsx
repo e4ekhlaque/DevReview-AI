@@ -42,7 +42,7 @@ function Sidebar({ active, setActive, onLogout, user }) {
     <aside className="sidebar">
       <button className="brand" onClick={() => setActive('Overview')} aria-label="Go to overview">
         <span className="brand-mark"><Icon name="code" size={21} /></span>
-        <span>Review<span>AI</span></span>
+        <span>DevReview-<span>AI</span></span>
       </button>
       <nav className="side-nav" aria-label="Main navigation">
         <p className="nav-label">WORKSPACE</p>
@@ -108,7 +108,7 @@ function AuthScreen({ onAuthenticate, initialError }) {
   return (
     <main className="auth-page">
       <section className="auth-card">
-        <div className="auth-brand"><span className="brand-mark"><Icon name="code" size={21} /></span><span>Review<span>AI</span></span></div>
+        <div className="auth-brand"><span className="brand-mark"><Icon name="code" size={21} /></span><span>DevReview-<span>AI</span></span></div>
         <h1>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h1>
         <p className="auth-intro">{mode === 'login' ? 'Sign in to your code review workspace.' : 'Register to connect repositories and review pull requests.'}</p>
         <form onSubmit={submit}>
@@ -541,7 +541,7 @@ function Settings({ settings, setSettings, savedSettings, onSave, notify, onLogo
 
   return (
     <section className="panel settings-panel">
-      <div className="panel-header"><div><h2>Workspace settings</h2><p>Configure your ReviewAI workspace</p></div></div>
+      <div className="panel-header"><div><h2>Workspace settings</h2><p>Configure your DevReview-AI workspace</p></div></div>
       <form onSubmit={(event) => { event.preventDefault(); onSave() }}>
         <div className="settings-grid">
           <label>Workspace name<input required value={settings.workspaceName} onChange={(event) => update('workspaceName', event.target.value)} /></label>
@@ -553,7 +553,7 @@ function Settings({ settings, setSettings, savedSettings, onSave, notify, onLogo
         <div className="settings-actions"><button type="button" className="secondary-button" onClick={() => { setSettings(savedSettings); notify('Unsaved settings were discarded.') }}>Cancel</button><button type="submit" className="primary-button">Save changes</button></div>
       </form>
       <div className="settings-account">
-        <div><strong>Account</strong><p>Sign out of your ReviewAI workspace</p></div>
+        <div><strong>Account</strong><p>Sign out of your DevReview-AI workspace</p></div>
         <button type="button" className="logout-button" onClick={onLogout}><Icon name="logout" size={17} />Log out</button>
       </div>
     </section>
