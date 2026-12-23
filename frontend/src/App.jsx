@@ -290,6 +290,8 @@ function NewReviewDialog({ repositories, onClose, onRun }) {
       })
       .catch((requestError) => {
         if (active) {
+          setPullRequests([])
+          setPullNumber('')
           setLoadedRepositoryId(repositoryId)
           setError(requestError.message)
         }
@@ -299,6 +301,7 @@ function NewReviewDialog({ repositories, onClose, onRun }) {
 
   const loadingPulls = Boolean(repositoryId) && loadedRepositoryId !== repositoryId
   const currentPullRequests = loadedRepositoryId === repositoryId ? pullRequests : []
+  const selectedRepository = repositories.find((repository) => repository.id === repositoryId)
 
   async function submit(event) {
     event.preventDefault()
@@ -328,15 +331,28 @@ function NewReviewDialog({ repositories, onClose, onRun }) {
         {repositories.length === 0 ? <p className="empty-state">Connect a public GitHub repository before starting a review.</p> : (
           <form onSubmit={submit}>
             <label className="dialog-label" htmlFor="review-repository">Repository</label>
-            <select id="review-repository" value={repositoryId} onChange={(event) => { setRepositoryId(event.target.value); setError('') }} disabled={running}>
+            <select id="review-repository" value={repositoryId} onChange={(event) => {
+              setRepositoryId(event.target.value)
+              setPullRequests([])
+              setPullNumber('')
+              setLoadedRepositoryId('')
+              setError('')
+            }} disabled={running}>
               {repositories.map((repository) => <option key={repository.id} value={repository.id}>{repository.full_name}</option>)}
             </select>
             <label className="dialog-label" htmlFor="review-pull-request">Open pull request</label>
-            <select id="review-pull-request" value={pullNumber} onChange={(event) => setPullNumber(event.target.value)} disabled={loadingPulls || running || currentPullRequests.length === 0}>
+            <select id="review-pull-request" value={pullNumber} onChange={(event) => { setPullNumber(event.target.value); setError('') }} disabled={loadingPulls || running || currentPullRequests.length === 0}>
+              <option value="" disabled>{loadingPulls ? 'Loading pull requests…' : currentPullRequests.length ? 'Select an open pull request' : 'No open pull requests'}</option>
               {currentPullRequests.map((pullRequest) => <option key={pullRequest.number} value={pullRequest.number}>#{pullRequest.number} · {pullRequest.title}</option>)}
             </select>
             {loadingPulls && <p className="dialog-note">Loading open pull requests from GitHub…</p>}
-            {!loadingPulls && currentPullRequests.length === 0 && !error && <p className="dialog-note">No open pull requests were found.</p>}
+            {!loadingPulls && currentPullRequests.length === 0 && !error && selectedRepository && (
+              <div className="dialog-note dialog-empty-pulls" role="status">
+                <p>No open pull requests were found for <strong>{selectedRepository.full_name}</strong>.</p>
+                <a href={`https://github.com/${selectedRepository.full_name}/pulls`} target="_blank" rel="noreferrer">Create or view a pull request on GitHub</a>
+                <span>After creating one, close and reopen this dialog to refresh the list.</span>
+              </div>
+            )}
             <label className="consent-row"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} disabled={running} /><span>I understand that the pull request diff will be sent to the configured AI provider for analysis.</span></label>
             {error && <p className="form-error" role="alert">{error}</p>}
             <div className="dialog-actions"><button type="button" className="secondary-button" onClick={onClose} disabled={running}>Cancel</button><button type="submit" className="primary-button" disabled={running || loadingPulls || !currentPullRequests.length}><Icon name="sparkle" size={16} />{running ? 'Reviewing…' : 'Run AI review'}</button></div>

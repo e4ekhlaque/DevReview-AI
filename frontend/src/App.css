@@ -697,6 +697,17 @@
   background: var(--purple-dark);
 }
 
+.primary-button:disabled,
+.secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+  box-shadow: none;
+}
+
+.primary-button:disabled:hover {
+  background: var(--purple);
+}
+
 .secondary-button {
   border: 1px solid var(--border);
   color: #666875;
@@ -1150,6 +1161,34 @@
 
 .dialog-note {
   margin-top: 9px;
+}
+
+.dialog-empty-pulls {
+  display: grid;
+  gap: 5px;
+}
+
+.dialog-empty-pulls p {
+  margin: 0;
+}
+
+.dialog-empty-pulls strong {
+  color: #666875;
+}
+
+.dialog-empty-pulls a {
+  width: fit-content;
+  color: var(--purple);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dialog-empty-pulls a:hover {
+  text-decoration: underline;
+}
+
+.dialog-empty-pulls span {
+  color: #8d8e9b;
 }
 
 .form-error {
