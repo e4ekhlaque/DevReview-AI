@@ -45,7 +45,7 @@ app.include_router(workspace.router, prefix=settings.api_prefix)
 
 @app.get("/")
 def root() -> dict[str, str]:
-    return {"message": "DevReview-AI API"}
+    return {"message": "AI Code Reviewer API"}
 
 
 @app.get("/health")

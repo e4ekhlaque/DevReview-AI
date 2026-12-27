@@ -1,4 +1,4 @@
-# DevReview-AI Backend
+# ReviewAI Backend
 
 FastAPI API for accounts, PostgreSQL persistence, public GitHub repositories, pull-request reviews, findings, feedback, and workspace settings.
 

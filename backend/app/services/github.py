@@ -32,7 +32,7 @@ async def _get_json(path: str) -> tuple[Any, httpx.Headers]:
     headers = {
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "DevReview-AI-Code-Reviewer",
+        "User-Agent": "ReviewAI-Code-Reviewer",
     }
     try:
         async with httpx.AsyncClient(timeout=20) as client:
